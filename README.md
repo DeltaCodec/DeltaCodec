@@ -1,8 +1,8 @@
 <p><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/hero.svg" width="100%" alt="Moacir — Delta"></p>
 
 <p>
-<a href="https://tryhackme.com/p/usrdeleted"><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/btn-thm.svg" height="34" alt="TryHackMe"></a>&nbsp;
-<a href="https://hackerone.com/deltapolo"><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/btn-h1.svg" height="34" alt="HackerOne"></a>
+<a href="https://tryhackme.com/p/usrdeleted"><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/btn-thm.svg" height="38" alt="TryHackMe"></a>&nbsp;
+<a href="https://hackerone.com/deltapolo"><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/btn-h1.svg" height="38" alt="HackerOne"></a>
 </p>
 
 <p><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/about.svg" width="100%" alt="About"></p>
@@ -16,11 +16,13 @@
 
 <p><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/signal.svg" width="100%" alt="Signal"></p>
 
+<p><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/output/threat.svg" width="100%" alt="Threat level"></p>
+
 <p align="center">
 <img height="150" src="https://github-readme-stats.vercel.app/api?username=DeltaCodec&show_icons=true&rank_icon=github&custom_title=GitHub&bg_color=000000&title_color=e6e6e6&text_color=8f8f8f&icon_color=bdbdbd&border_color=262626&hide_border=false&border_radius=0" alt="GitHub stats">
 <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DeltaCodec&layout=compact&langs_count=6&bg_color=000000&title_color=e6e6e6&text_color=8f8f8f&icon_color=bdbdbd&border_color=262626&hide_border=false&border_radius=0" alt="Top languages">
 </p>
 
-<p><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/output/terrain.svg" width="100%" alt="Contribution terrain"></p>
+
 
 <p><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/footer.svg" width="100%" alt="Built in São Paulo"></p>

@@ -1,8 +1,8 @@
-name: Contribution terrain
+name: Threat level
 
 on:
   schedule:
-    - cron: "17 */12 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,9 +20,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install numpy contourpy
+      - run: echo "no deps"
 
-      - run: python scripts/terrain.py ${{ github.repository_owner }} dist/terrain.svg
+      - run: python scripts/threat.py ${{ github.repository_owner }} dist/threat.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
