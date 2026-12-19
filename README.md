@@ -17,7 +17,7 @@
 <p><img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/assets/signal.svg" width="100%" alt="Signal"></p>
 
 <p align="center">
-<img height="150" src="https://github-readme-stats.vercel.app/api?username=DeltaCodec&show_icons=true&include_all_commits=true&count_private=true&rank_icon=github&custom_title=GitHub&bg_color=000000&title_color=e6e6e6&text_color=8f8f8f&icon_color=bdbdbd&border_color=262626&hide_border=false&border_radius=0" alt="GitHub stats">
+<img height="150" src="https://github-readme-stats.vercel.app/api?username=DeltaCodec&show_icons=true&rank_icon=github&custom_title=GitHub&bg_color=000000&title_color=e6e6e6&text_color=8f8f8f&icon_color=bdbdbd&border_color=262626&hide_border=false&border_radius=0" alt="GitHub stats">
 <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=DeltaCodec&layout=compact&langs_count=6&bg_color=000000&title_color=e6e6e6&text_color=8f8f8f&icon_color=bdbdbd&border_color=262626&hide_border=false&border_radius=0" alt="Top languages">
 </p>
 
