@@ -32,24 +32,37 @@ def api(url, data=None):
 
 def collect(login):
     now = dt.datetime.now(dt.timezone.utc)
-    q = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
-           weeks{contributionDays{date contributionCount}}}}}}"""
-    cal = api("https://api.github.com/graphql",
-              json.dumps({"query": q, "variables": {"login": login}}).encode())
-    days = [d for w in cal["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
-            for d in w["contributionDays"]]
+    since = (now - dt.timedelta(days=30)).isoformat()
+    q = """query($login:String!,$since:GitTimestamp!){user(login:$login){
+      contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}
+      repositories(first:30,orderBy:{field:PUSHED_AT,direction:DESC},ownerAffiliations:[OWNER,COLLABORATOR],privacy:PUBLIC){
+        nodes{defaultBranchRef{target{... on Commit{history(first:100,since:$since){
+          nodes{committedDate author{user{login}} committer{user{login}}}}}}}}}}}"""
+    data = api("https://api.github.com/graphql",
+               json.dumps({"query": q, "variables": {"login": login, "since": since}}).encode())["data"]["user"]
+    days = [d for w in data["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
     cutoff = (now.astimezone(TZ) - dt.timedelta(days=7)).date().isoformat()
     week = sum(d["contributionCount"] for d in days if d["date"] > cutoff)
-    active_days = [d["date"] for d in days if d["contributionCount"] > 0]
 
-    events = api(f"https://api.github.com/users/{login}/events/public?per_page=100")
-    pushes = [dt.datetime.fromisoformat(e["created_at"].replace("Z", "+00:00"))
-              for e in events if e["type"] in ("PushEvent", "CreateEvent", "PullRequestEvent")]
-    recent = [t for t in pushes if now - t < dt.timedelta(days=7)]
+    stamps = []
+    for repo in data["repositories"]["nodes"]:
+        ref = repo.get("defaultBranchRef")
+        if not ref or not ref.get("target"):
+            continue
+        for c in ref["target"]["history"]["nodes"]:
+            who = {(c.get("author") or {}).get("user") and c["author"]["user"]["login"],
+                   (c.get("committer") or {}).get("user") and c["committer"]["user"]["login"]}
+            if login.lower() in {w.lower() for w in who if w}:
+                stamps.append(dt.datetime.fromisoformat(c["committedDate"].replace("Z", "+00:00")))
+    recent = [t for t in stamps if now - t < dt.timedelta(days=7)]
     late = sum(1 for t in recent if t.astimezone(TZ).hour < 5)
-    last = max(pushes) if pushes else None
-    if last is None and active_days:
-        last = dt.datetime.fromisoformat(active_days[-1] + "T12:00:00+00:00")
+    last = max(stamps) if stamps else None
+    if last is None:
+        active = [d["date"] for d in days if d["contributionCount"] > 0]
+        if active:
+            last = dt.datetime.fromisoformat(active[-1] + "T00:00:00-03:00")
+    if last is not None and last > now:
+        last = now
     return {"week": week, "late": late, "last": last, "now": now}
 
 
@@ -68,7 +81,9 @@ def level_for(s):
 def ago(last, now):
     if last is None:
         return "NEVER"
-    m = int((now - last).total_seconds() // 60)
+    m = max(0, int((now - last).total_seconds() // 60))
+    if m < 2:
+        return "JUST NOW"
     if m < 60:
         return f"{m}M AGO"
     if m < 60 * 48:
