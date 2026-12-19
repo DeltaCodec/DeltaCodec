@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:00ff9c&height=180&section=header&text=Delta&fontSize=60&fontColor=ffffff&fontAlignY=35&desc=Moacir%20%E2%80%A2%20AI%20Security%20%26%20AppSec&descAlignY=58&descSize=18" width="100%"/>
+<img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/main/banner.svg" width="100%"/>
 
 <p align="center">
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=00FF9C&center=true&vCenter=true&width=650&lines=%3E+whoami;Tech+%26+Cyber+Risk+%40+JPMorganChase;Building+AI+security+%26+AppSec+tools;%3E+breaking+things+to+understand+them" alt="Typing SVG" />
@@ -50,11 +50,5 @@ languages: [Português, English, Español, 中文]
 </p>
 
 <p align="center">
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=DeltaCodec&bg_color=0d1117&color=00ff9c&line=00ff9c&point=ffffff&area=true&area_color=00ff9c&hide_border=true" />
-</p>
-
-<p align="center">
 <img src="https://raw.githubusercontent.com/DeltaCodec/DeltaCodec/output/github-snake-dark.svg" alt="snake" />
 </p>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00ff9c,100:0d1117&height=100&section=footer" width="100%"/>
